@@ -1,0 +1,9 @@
+<div class="piano">
+  <div *ngFor="let key of PIANO_KEYS" [class]="'key ' + key.type" [style.left.%]="key.leftPosition"
+    [attr.disabled]="key.hint ? null : ''" [class.active]="(pressedKeys$ | async) | isActiveNote:key.note">
+    <div class="key-content">
+      <span class="note-label">{{ key.label }}</span>
+      <span class="key-hint" *ngIf="key.hint">{{key.hint}}</span>
+    </div>
+  </div>
+</div>
